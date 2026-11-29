@@ -237,8 +237,10 @@ class TestPHPIniAtBuildTime:
         cip = self.start_app()
         # The page is written by the Composer post-install script during the build.
         # Each line holds the value seen during the build and the value seen at runtime.
+        # The suite matches against the status line, the headers and the body, so the
+        # lines are anchored with (?m) rather than against the whole response.
         for ini_key, (_, _, expected) in self.BUILD_SETTINGS.items():
-            expected_output = rf"^{ini_key} build={re.escape(expected)} runtime={re.escape(expected)}$"
+            expected_output = rf"(?m)^{ini_key} build={re.escape(expected)} runtime={re.escape(expected)}$"
             assert self.s2i_app.test_response(
                 url=cip, page="/build-time-php-settings.php", expected_output=expected_output
             ), f"{ini_key}: expected '{expected}' during the build and at runtime"
