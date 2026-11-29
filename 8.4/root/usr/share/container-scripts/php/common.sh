@@ -135,8 +135,9 @@ function php_ini_for_build() {
 
   # The distribution's php.d directory stays first in the scan path, so every extension
   # configured there (opcache among them) is loaded exactly as it is without this function.
-  export PHPRC="${build_ini_dir}/php.ini"
-  export PHP_INI_SCAN_DIR="${PHP_SYSCONF_PATH}/php.d:${build_ini_dir}/php.d"
+  # A PHPRC or PHP_INI_SCAN_DIR set by the user is kept, as the run script keeps it.
+  export PHPRC=${PHPRC:-${build_ini_dir}/php.ini}
+  export PHP_INI_SCAN_DIR=${PHP_INI_SCAN_DIR:-${PHP_SYSCONF_PATH}/php.d:${build_ini_dir}/php.d}
 }
 
 # get_matched_files finds file for image extending
