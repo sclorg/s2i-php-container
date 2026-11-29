@@ -18,6 +18,9 @@ if [ -n "$NPM_MIRROR" ]; then
 	npm config set registry $NPM_MIRROR
 fi
 
+# Apply the PHP_* environment variables to the PHP commands run during the build
+php_ini_for_build
+
 if [ -f composer.json ]; then
   echo "Found 'composer.json', installing dependencies using composer.phar... "
 
